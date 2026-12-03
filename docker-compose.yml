@@ -1,0 +1,10 @@
+services:
+  app:
+    image: tombursch/kitchenowl:v0.9.1
+    ports:
+      - "8080"
+    volumes:
+      - kitchenowl-data:/data
+    environment:
+      - JWT_SECRET_KEY=${JWT_SECRET_KEY:?set_a_unique_secret_before_start}
+    restart: unless-stopped
